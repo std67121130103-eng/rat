@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กดดูสิครับ🐁 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Kanit',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle at bottom,#0f2027,#203a43,#2c5364);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+}
+
+/* ดาว */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+button{
+  padding:18px 40px;
+  font-size:22px;
+  border:none;
+  border-radius:50px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  z-index:2;
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:#ff1e56;
+}
+
+#message{
+  margin-top:40px;
+  font-size:22px;
+  text-align:center;
+  width:80%;
+  min-height:80px;
+  z-index:2;
+}
+
+/* หัวใจ */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation:rise 4s linear forwards;
+}
+
+@keyframes rise{
+  0%{transform:translateY(0) scale(1); opacity:1;}
+  100%{transform:translateY(-800px) scale(2); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3"></audio>
+
+<button onclick="startSurprise()">กดดูสิ 💖</button>
+
+<div id="message"></div>
+
+<script>
+// สร้างดาว
+for(let i=0;i<150;i++){
+  let star=document.createElement("div");
+  star.classList.add("star");
+  star.style.top=Math.random()*100+"vh";
+  star.style.left=Math.random()*100+"vw";
+  document.body.appendChild(star);
+}
+
+let text = `morning kub🌇🐁 ตื่นๆ วันนี้ขอให้หนูสอบได้เต็ม 1008คะแนน สู้ๆนะคครับ คนเขียนเว็บนี้กำลังคิดถึง💕`;
+
+let i = 0;
+let started = false;
+
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 50);
+  } else {
+    createHearts();
+  }
+}
+
+function createHearts(){
+  for(let j=0;j<30;j++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.bottom="0px";
+    heart.style.fontSize=(Math.random()*30+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+function startSurprise(){
+  if(!started){
+    started = true;
+    document.querySelector("button").style.display="none";
+    document.getElementById("bgMusic").play();
+    typeWriter();
+  }
+}
+</script>
+
+</body>
+</html>
